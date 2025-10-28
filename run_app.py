@@ -59,7 +59,7 @@ def main():
     try:
         subprocess.run([
             sys.executable, "-m", "streamlit", "run", 
-            "frontend/streamlit_app.py",
+            "frontend/streamlit_app_threaded.py",
             "--server.port", "8501",
             "--server.address", "localhost"
         ])

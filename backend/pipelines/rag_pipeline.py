@@ -66,18 +66,25 @@ class RAGPipeline:
         llm: Language model for question answering
     """
     
-    def __init__(self, persist_directory: str = "backend/chroma"):
+    def __init__(self, persist_directory: str = "backend/chroma", thread_id: str = None):
         """
         Initialize the RAG pipeline with configurable backends.
         
         Args:
             persist_directory (str): Directory path for ChromaDB persistence.
                                    Defaults to "backend/chroma".
+            thread_id (str, optional): Thread ID for thread-specific storage.
         
         Raises:
             ValueError: If embedding type is unsupported or required API keys are missing.
         """
-        self.persist_directory = persist_directory
+        # Use thread-specific directory if thread_id provided
+        if thread_id:
+            self.persist_directory = f"{persist_directory}/thread_{thread_id}"
+        else:
+            self.persist_directory = persist_directory
+        
+        self.thread_id = thread_id
         
         # Configure embeddings based on environment variable
         embedding_type = os.getenv("EMBEDDING_TYPE", "ollama").lower()

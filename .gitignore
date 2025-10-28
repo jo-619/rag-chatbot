@@ -134,6 +134,9 @@ backend/chroma/
 *.db
 *.sqlite3
 
+# Thread storage
+backend/threads/
+
 # Uploaded documents (temporary)
 backend/data/documents/*
 !backend/data/documents/.gitkeep
